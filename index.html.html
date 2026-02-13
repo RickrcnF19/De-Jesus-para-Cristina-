@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff758c, #ff7eb3, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+/* 🌸 SOBRE */
+.sobre {
+    width: 340px;
+    height: 230px;
+    background: linear-gradient(135deg, #fff, #ffe6ec);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+    animation: flotar 3s ease-in-out infinite;
+    transition: 0.5s;
+}
+
+.sobre:hover {
+    transform: scale(1.05);
+}
+
+@keyframes flotar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.sobre span {
+    font-size: 60px;
+}
+
+.sobre p {
+    margin-top: 10px;
+    font-weight: 500;
+    color: #d6336c;
+}
+
+/* 💌 CARTA */
+.carta {
+    width: 90%;
+    max-width: 420px;
+    max-height: 85vh;
+    padding: 35px;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 25px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    display: none;
+    animation: aparecer 1s ease;
+    overflow-y: auto;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.85) translateY(40px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.carta h1 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.carta p {
+    color: #fff;
+    font-size: 17px;
+    line-height: 1.8;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    margin-bottom: 18px;
+}
+
+/* ✍️ FIRMA */
+.firma {
+    text-align: right;
+    margin-top: 30px;
+    font-style: italic;
+    font-size: 18px;
+    color: #ffe3ec;
+}
+
+/* 🔘 BOTÓN */
+button {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 28px;
+    font-size: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff4d6d, #ff758c);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* ❤️ CORAZONES */
+.corazon {
+    position: absolute;
+    font-size: 22px;
+    animation: caer linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes caer {
+    from { transform: translateY(-50px); }
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sobre" onclick="abrirCarta()">
+    <span>💌</span>
+    <p>Toca para abrir</p>
+</div>
+
+<div class="carta" id="carta">
+    <h1>Para Ti ❤️</h1>
+
+    <p>
+        Desde el momento en que llegaste a mi vida,
+        algo dentro de mí entendió que ya no estaba solo.
+        Todo se volvió más suave, más cálido, más real.
+    </p>
+
+    <p>
+        No sé qué nos depare el futuro,
+        pero sí sé que quiero descubrirlo contigo,
+        paso a paso, latido a latido.
+    </p>
+
+    <p>
+        Eres ese pensamiento que aparece sin avisar,
+        esa sonrisa que calma,
+        ese lugar donde siempre quiero volver.
+    </p>
+
+    <p>
+        Si alguna vez dudas de lo que significas para mí,
+        vuelve aquí.
+        Aquí está mi verdad.
+    </p>
+
+    <div class="firma">
+        Con todo mi amor,<br>
+        te ama mucho tu macho/lloron jesus.<3
+    </div>
+
+    <button onclick="cerrarCarta()">Cerrar carta</button>
+</div>
+
+<script>
+function abrirCarta() {
+    document.querySelector('.sobre').style.display = 'none';
+    document.getElementById('carta').style.display = 'block';
+}
+
+function cerrarCarta() {
+    document.getElementById('carta').style.display = 'none';
+    document.querySelector('.sobre').style.display = 'flex';
+}
+
+function crearCorazon() {
+    const c = document.createElement("div");
+    c.className = "corazon";
+    c.innerHTML = Math.random() > 0.5 ? "❤️" : "💖";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 6000);
+}
+
+setInterval(crearCorazon, 350);
+</script>
+
+</body>
+</html>
